@@ -1,0 +1,35 @@
+# Local configuration & personal data (never commit)
+config.json
+整理记录/
+上次范围.json
+磁盘优先级.txt
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.db
+*.csv
+*.log
+*.old
+*.lnk
+_Czkawka_隔离/
+
+# Local models / runtime
+LocalAI/
+*.gguf
+
+# Python / build artifacts
+env/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.spec
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,8 @@
+{
+  "czkawka_cli_path": "%USERPROFILE%\\Tools\\Czkawka\\czkawka_cli.exe",
+  "local_ai_home": "%USERPROFILE%\\LocalAI",
+  "extra_blocked_dirs": [
+    "My Private Folder",
+    "Do Not Touch"
+  ]
+}
