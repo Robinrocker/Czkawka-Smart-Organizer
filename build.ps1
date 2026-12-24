@@ -19,9 +19,11 @@ $pyiArgs = @('-m', 'PyInstaller', '--noconfirm', '--onefile', '--windowed', '--n
           '--distpath', (Join-Path $root 'dist'),
           '--workpath', (Join-Path $root 'build'),
           '--specpath', (Join-Path $root 'build'),
+          '--paths', $root,
+          '--hidden-import', 'smart_intake_engine',
           '--hidden-import', 'win32timezone')
-$icon = Join-Path $root 'app.ico'
-if (Test-Path $icon) { $pyiArgs += @('--icon', $icon) }
+$icon = Join-Path $root 'assets\app_icon.ico'
+if (Test-Path $icon) { $pyiArgs += @('--icon', $icon, '--add-data', "$icon;assets") }
 & $Python @pyiArgs $src
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 Write-Host "Done: $(Join-Path $root "dist\$Name.exe")"

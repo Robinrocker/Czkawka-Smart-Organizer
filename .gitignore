@@ -3,6 +3,12 @@ config.json
 整理记录/
 上次范围.json
 磁盘优先级.txt
+搜索API配置.json
+编号人物映射.json
+字幕检测缓存.json
+入库规则.json
+入库会话.json
+.env
 *.sqlite
 *.sqlite-*
 *.sqlite3
@@ -15,6 +21,7 @@ _Czkawka_隔离/
 
 # Local models / runtime
 LocalAI/
+Qwen4/
 *.gguf
 
 # Python / build artifacts
@@ -25,6 +32,7 @@ __pycache__/
 *.py[cod]
 build/
 dist/
+*.exe
 *.spec
 
 # OS / editor
