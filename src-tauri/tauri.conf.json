@@ -1,0 +1,38 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Czkawka Smart Organizer",
+  "version": "4.0.0",
+  "identifier": "com.robinrocker.czkawka-smart-organizer",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Czkawka Smart Organizer v4.0.0",
+        "center": true,
+        "visible": true,
+        "focus": true,
+        "width": 1360,
+        "height": 860,
+        "minWidth": 1024,
+        "minHeight": 680
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "resources": {
+      "../sidecar_bridge.py": "sidecar_bridge.py",
+      "../engine/*.py": "engine/"
+    },
+    "icon": ["icons/icon.ico", "icons/icon.png"]
+  }
+}

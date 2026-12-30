@@ -24,6 +24,11 @@ LocalAI/
 Qwen4/
 *.gguf
 
+# Node / Rust / Tauri build artifacts
+node_modules/
+src-tauri/target/
+src-tauri/gen/
+
 # Python / build artifacts
 env/
 venv/

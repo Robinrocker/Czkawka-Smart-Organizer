@@ -1,0 +1,242 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --canvas: 244 245 247;
+    --panel: 255 255 255;
+    --raised: 255 255 255;
+    --fg: 24 26 31;
+    --muted: 88 94 106;
+    --faint: 112 118 130;
+    --accent: 10 102 224;
+    --on-accent: 255 255 255;
+    --danger: 200 48 56;
+    --ok: 22 130 78;
+    --line: rgb(20 24 34 / 0.1);
+    --hover: rgb(20 24 34 / 0.055);
+    --src-auto: 8 122 138;
+    --src-vlm: 112 72 208;
+    --src-plot: 164 92 8;
+    --src-nfo: 84 100 124;
+    --src-manual: 22 130 78;
+    --ambient: radial-gradient(900px 480px at 0% -10%, rgb(120 176 255 / 0.22), transparent 70%),
+      radial-gradient(700px 420px at 100% 110%, rgb(120 220 210 / 0.16), transparent 70%);
+    --shadow-pop: 0 0 0 1px rgb(20 24 34 / 0.08), 0 12px 40px rgb(20 24 34 / 0.18);
+    --shadow-card: 0 1px 2px rgb(20 24 34 / 0.08);
+  }
+
+  [data-theme='dark'] {
+    color-scheme: dark;
+    --canvas: 15 16 19;
+    --panel: 23 24 29;
+    --raised: 36 38 45;
+    --fg: 236 238 242;
+    --muted: 164 169 180;
+    --faint: 127 133 146;
+    --accent: 92 164 255;
+    --on-accent: 8 20 40;
+    --danger: 255 128 128;
+    --ok: 96 212 148;
+    --line: rgb(255 255 255 / 0.085);
+    --hover: rgb(255 255 255 / 0.06);
+    --src-auto: 88 204 214;
+    --src-vlm: 180 156 255;
+    --src-plot: 242 184 98;
+    --src-nfo: 160 176 200;
+    --src-manual: 96 212 148;
+    --ambient: radial-gradient(900px 480px at 0% -10%, rgb(56 110 200 / 0.2), transparent 70%),
+      radial-gradient(700px 420px at 100% 110%, rgb(30 130 140 / 0.13), transparent 70%);
+    --shadow-pop: 0 0 0 1px rgb(255 255 255 / 0.1), 0 16px 48px rgb(0 0 0 / 0.55);
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-sm text-fg antialiased;
+    background-image: var(--ambient);
+    background-attachment: fixed;
+    overflow: hidden;
+    user-select: none;
+    cursor: default;
+  }
+
+  button {
+    cursor: default;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 1px;
+  }
+
+  ::placeholder {
+    color: rgb(var(--faint));
+    opacity: 1;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--faint) / 0.4) transparent;
+  }
+}
+
+@layer components {
+  .glass {
+    background-color: rgb(var(--panel) / 0.72);
+    backdrop-filter: blur(24px) saturate(1.4);
+  }
+
+  .field {
+    @apply w-full rounded-lg border border-line bg-panel px-3 text-sm text-fg outline-none transition-colors;
+  }
+  .field:focus {
+    border-color: rgb(var(--accent));
+    box-shadow: 0 0 0 3px rgb(var(--accent) / 0.18);
+  }
+
+  .selectable {
+    user-select: text;
+    cursor: text;
+  }
+
+  /* 屏幕外的条目跳过布局与绘制，数千张也能顺滑滚动 */
+  .cv-card {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 210px;
+  }
+  .cv-person {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 240px;
+  }
+  .cv-row {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 52px;
+  }
+
+  /* 列表列宽：容器变窄（打开详情或侧栏）时依次收起描述、标签、人物 */
+  .media-list {
+    container-type: inline-size;
+  }
+  .media-cols {
+    display: grid;
+    grid-template-columns:
+      52px minmax(150px, 1.6fr) minmax(70px, 0.6fr) minmax(100px, 1fr) minmax(110px, 1.4fr)
+      64px 60px 76px;
+  }
+  @container (max-width: 880px) {
+    .media-cols {
+      grid-template-columns: 52px minmax(150px, 1.6fr) minmax(70px, 0.6fr) minmax(100px, 1fr) 64px 60px 76px;
+    }
+    .media-cols > .col-text {
+      display: none;
+    }
+  }
+  @container (max-width: 700px) {
+    .media-cols {
+      grid-template-columns: 52px minmax(130px, 1.6fr) minmax(64px, 0.6fr) 64px 60px 76px;
+    }
+    .media-cols > .col-tags {
+      display: none;
+    }
+  }
+  @container (max-width: 540px) {
+    .media-cols {
+      grid-template-columns: 52px minmax(100px, 1fr) 64px 60px 76px;
+    }
+    .media-cols > .col-actor {
+      display: none;
+    }
+  }
+
+  /* 入库计划：列表较窄时行尾按钮只留图标 */
+  .plan-list {
+    container-type: inline-size;
+  }
+  @container (max-width: 860px) {
+    .plan-action {
+      display: none;
+    }
+  }
+
+  /* 军师输入区可见时，提示条让到它上方，不挡住输入与发送 */
+  body:has([data-chat-input]:not([hidden] *)) .toasts {
+    bottom: 176px;
+  }
+
+  .shimmer {
+    background: linear-gradient(100deg, transparent 30%, var(--hover) 50%, transparent 70%) var(--hover);
+    background-size: 200% 100%;
+    animation: shimmer 1.6s linear infinite;
+  }
+
+  .indeterminate {
+    animation: indeterminate 1.4s ease-in-out infinite;
+  }
+
+  .pop-in {
+    animation: pop-in 0.14s ease-out;
+  }
+
+  .slide-in {
+    animation: slide-in 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.42);
+  }
+
+  input[type='range'] {
+    accent-color: rgb(var(--accent));
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+@keyframes indeterminate {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.985);
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.28s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

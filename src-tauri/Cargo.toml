@@ -1,0 +1,38 @@
+[package]
+name = "czkawka-smart-organizer"
+version = "4.0.0"
+edition = "2021"
+publish = false
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+aho-corasick = "1"
+regex = "1"
+unicode-normalization = "0.1"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "multipart", "json", "system-proxy"] }
+tauri = { version = "2", features = [] }
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt", "sync", "time"] }
+rusqlite = { version = "0.37", features = ["bundled", "functions"] }
+rfd = "0.15"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "bmp", "gif", "webp", "tiff"] }
+sha2 = "0.10"
+base64 = "0.22"
+dirs = "6"
+open = "5"
+tempfile = "3"
+csv = "1"
+time = { version = "0.3", features = ["formatting"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security", "Win32_Storage_FileSystem", "Win32_System_JobObjects", "Win32_System_Threading"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+rustix = { version = "1", features = ["fs"] }
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
